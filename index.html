@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" id="meta-description" content="">
+  <meta name="keywords" id="meta-keywords" content="">
+  <meta property="og:title" id="og-title" content="">
+  <meta property="og:description" id="og-desc" content="">
+  <meta property="og:type" content="website">
+  <title id="page-title">Floricultura</title>
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:        #e8608a;
+      --primary-dark:   #c94e76;
+      --primary-light:  #f9c6d4;
+      --secondary:      #4a9e6b;
+      --secondary-dark: #357a52;
+      --accent:         #fff0f5;
+      --gold:           #d4a843;
+      --bg:             #fff9fb;
+      --white:          #ffffff;
+      --text:           #2c2c2c;
+      --text-light:     #777;
+      --border:         #f0d6e0;
+      --shadow:         0 4px 24px rgba(232,96,138,.13);
+      --shadow-lg:      0 8px 36px rgba(232,96,138,.22);
+      --radius:         16px;
+      --radius-sm:      8px;
+      --ease:           0.3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+
+    a  { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; font-family: inherit; }
+    input, select, textarea { font-family: inherit; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* Section headers */
+    .section-title { text-align: center; margin-bottom: 10px; }
+    .section-title h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+    .section-title p {
+      color: var(--text-light);
+      font-size: 1.05rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 2px;
+      margin: 14px auto 44px;
+    }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(255,249,251,.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow var(--ease);
+    }
+    header.scrolled { box-shadow: 0 2px 24px rgba(232,96,138,.12); }
+
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 20px;
+      max-width: 1100px; margin: 0 auto;
+    }
+
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo-icon { font-size: 2rem; line-height: 1; }
+    .logo-name { font-size: 1.15rem; font-weight: 700; color: var(--primary-dark); line-height: 1.1; }
+    .logo-city {
+      font-size: .7rem; color: var(--text-light);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+
+    nav.desktop-nav { display: flex; gap: 22px; align-items: center; }
+    nav.desktop-nav a {
+      font-size: .88rem; color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 500; transition: color var(--ease);
+    }
+    nav.desktop-nav a:hover { color: var(--primary); }
+    .nav-cta {
+      background: var(--primary); color: var(--white) !important;
+      padding: 8px 20px; border-radius: 50px;
+      font-weight: 700 !important;
+      transition: background var(--ease), transform var(--ease) !important;
+    }
+    .nav-cta:hover { background: var(--primary-dark) !important; transform: translateY(-1px); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--primary-dark); border-radius: 2px; transition: all var(--ease); }
+
+    .mobile-nav {
+      display: none; flex-direction: column;
+      background: var(--white); border-top: 1px solid var(--border); padding: 16px 20px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 500; color: var(--text); transition: color var(--ease);
+    }
+    .mobile-nav a:last-child { border-bottom: none; }
+    .mobile-nav a:hover { color: var(--primary); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 100px 20px 70px;
+      background: linear-gradient(140deg, #fff0f5 0%, #f5fff8 55%, #fff0f5 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute;
+      top: -30%; right: -15%; width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(232,96,138,.09) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: ''; position: absolute;
+      bottom: -20%; left: -10%; width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(74,158,107,.09) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-inner {
+      position: relative; z-index: 1;
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 56px; align-items: center; width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--primary-light); color: var(--primary-dark);
+      padding: 6px 16px; border-radius: 50px;
+      font-size: .78rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      color: var(--primary-dark); line-height: 1.15; margin-bottom: 10px;
+    }
+    .hero-slogan {
+      font-size: clamp(1.05rem, 2.3vw, 1.4rem);
+      color: var(--secondary-dark); font-style: italic; margin-bottom: 18px;
+    }
+    .hero-desc {
+      font-size: .98rem; color: var(--text-light);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      max-width: 440px; line-height: 1.75; margin-bottom: 36px;
+    }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: var(--white); padding: 14px 28px; border-radius: 50px;
+      font-size: .98rem; font-weight: 700;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 4px 22px rgba(201,78,118,.35);
+      transition: transform var(--ease), box-shadow var(--ease);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(201,78,118,.45); }
+
+    .btn-outline {
+      background: transparent; color: var(--primary-dark);
+      padding: 14px 28px; border-radius: 50px;
+      font-size: .98rem; font-weight: 600;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 2px solid var(--primary);
+      transition: all var(--ease);
+    }
+    .btn-outline:hover { background: var(--primary-light); transform: translateY(-2px); }
+
+    /* Hero visual */
+    .hero-visual { display: flex; justify-content: center; align-items: center; }
+    
+    /* Novo estilo para a imagem de banner */
+    .hero-banner-img {
+      width: 100%;
+      max-width: 440px;
+      height: 440px;
+      object-fit: cover;
+      border-radius: 24px;
+      box-shadow: var(--shadow-lg);
+      border: 6px solid var(--white);
+    }
+
+    .flower-stage { position: relative; width: 360px; height: 360px; }
+    .fcircle {
+      position: absolute; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .fcircle-main {
+      width: 240px; height: 240px; font-size: 88px;
+      background: linear-gradient(135deg, var(--primary-light), #ffe0ea);
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      box-shadow: 0 20px 60px rgba(232,96,138,.22);
+      animation: floatMain 3.2s ease-in-out infinite;
+    }
+    @keyframes floatMain {
+      0%,100% { transform: translate(-50%,-50%) translateY(0); }
+      50%      { transform: translate(-50%,-50%) translateY(-14px); }
+    }
+    .fcircle-sm { width: 78px; height: 78px; font-size: 30px; }
+    .fc1 { top:4%;  left:4%;  background:#e8f5ec; animation: floatSm 3.6s ease-in-out infinite; }
+    .fc2 { top:4%;  right:6%; background:#fff0f5; animation: floatSm 2.9s ease-in-out infinite .5s; }
+    .fc3 { bottom:8%; left:2%;  background:#fff8e0; animation: floatSm 3.3s ease-in-out infinite 1s; }
+    .fc4 { bottom:4%; right:4%; background:#f0e8ff; animation: floatSm 2.6s ease-in-out infinite 1.5s; }
+    @keyframes floatSm {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-8px) rotate(10deg); }
+    }
+
+    .hero-stats {
+      display: flex; gap: 32px;
+      margin-top: 40px; padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-number { font-size: 1.75rem; font-weight: 700; color: var(--primary-dark); line-height: 1; }
+    .stat-label {
+      font-size: .73rem; color: var(--text-light);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      text-transform: uppercase; letter-spacing: .5px;
+    }
+
+    /* ===== PRODUCTS ===== */
+    .products { padding: 84px 0; background: var(--white); }
+
+    .filter-tabs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+    .filter-tab {
+      background: transparent; color: var(--text-light);
+      padding: 8px 20px; border-radius: 50px;
+      border: 2px solid var(--border);
+      font-size: .84rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 600; transition: all var(--ease);
+    }
+    .filter-tab.active, .filter-tab:hover {
+      background: var(--primary); color: var(--white); border-color: var(--primary);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--white); border-radius: var(--radius);
+      border: 1px solid var(--border); overflow: hidden;
+      transition: transform var(--ease), box-shadow var(--ease);
+      display: flex; flex-direction: column;
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+
+    .product-img {
+      height: 220px; display: flex; align-items: center; justify-content: center;
+      font-size: 70px; position: relative; overflow: hidden;
+    }
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover .product-img img {
+      transform: scale(1.05);
+    }
+
+    .product-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--secondary); color: var(--white);
+      padding: 3px 10px; border-radius: 50px;
+      font-size: .68rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 700; text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .product-info { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+    .product-name { font-size: 1.03rem; font-weight: 700; margin-bottom: 4px; }
+    .product-desc {
+      font-size: .81rem; color: var(--text-light);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.5; margin-bottom: 14px; flex: 1;
+    }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; }
+    .product-price { font-size: 1.35rem; font-weight: 700; color: var(--primary-dark); }
+    .product-price small { font-size: .75rem; font-weight: 400; color: var(--text-light); }
+
+    .btn-add {
+      background: var(--primary); color: var(--white);
+      width: 38px; height: 38px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; transition: all var(--ease); flex-shrink: 0;
+    }
+    .btn-add:hover { background: var(--primary-dark); transform: scale(1.12); }
+
+    /* ===== ORDER ===== */
+    .order-section {
+      padding: 84px 0;
+      background: linear-gradient(140deg, #fff0f5 0%, #f0f9f4 100%);
+    }
+    .order-wrapper {
+      display: grid; grid-template-columns: 1fr 370px; gap: 36px; align-items: start;
+    }
+
+    /* Omitindo CSS longo que não mudou para poupar espaço... Mas no seu template final completo: */
+    /* ===== MANTIVE O RESTANTE DO CSS INTACTO ABAIXO ===== */
+    .order-box { background: var(--white); border-radius: var(--radius); padding: 36px; box-shadow: var(--shadow); }
+    .order-box h3 { font-size: 1.35rem; color: var(--primary-dark); margin-bottom: 28px; display: flex; align-items: center; gap: 10px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: .82rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 700; color: var(--text); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .5px; }
+    .form-label-note { font-weight: 400; text-transform: none; letter-spacing: 0; color: #bbb; font-size: .78rem; }
+    .form-ctrl { width: 100%; padding: 12px 16px; border: 2px solid var(--border); border-radius: var(--radius-sm); font-size: .94rem; color: var(--text); background: var(--bg); transition: border-color var(--ease), box-shadow var(--ease); outline: none; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .form-ctrl:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(232,96,138,.11); }
+    .form-ctrl::placeholder { color: #c0b0b8; }
+    select.form-ctrl { -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23e8608a' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; }
+    textarea.form-ctrl { resize: vertical; min-height: 88px; }
+    .date-error { color: #e53e3e; font-size: .8rem; margin-top: 5px; display: none; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .summary-box { background: var(--white); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); position: sticky; top: 88px; }
+    .summary-box h3 { font-size: 1.15rem; color: var(--primary-dark); margin-bottom: 18px; padding-bottom: 14px; border-bottom: 2px solid var(--border); display: flex; align-items: center; gap: 8px; }
+    .sum-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: .86rem; }
+    .sum-row:last-of-type { border-bottom: none; }
+    .sum-lbl { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--text-light); font-weight: 500; flex-shrink: 0; min-width: 76px; }
+    .sum-val { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--text); font-weight: 600; text-align: right; }
+    .sum-total { margin-top: 16px; padding-top: 16px; border-top: 2px solid var(--primary-light); display: flex; justify-content: space-between; align-items: center; }
+    .sum-total-lbl { font-size: .98rem; font-weight: 700; color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .sum-total-val { font-size: 1.6rem; font-weight: 700; color: var(--primary-dark); }
+    .wa-order-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 20px; padding: 16px; background: linear-gradient(135deg,#25d366,#128c7e); color: var(--white); border-radius: var(--radius-sm); font-size: .98rem; font-weight: 700; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; box-shadow: 0 4px 22px rgba(37,211,102,.35); transition: all var(--ease); border: none; }
+    .wa-order-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(37,211,102,.45); }
+    .wa-order-btn svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .wa-order-note { text-align: center; font-size: .72rem; color: #bbb; margin-top: 9px; font-family: sans-serif; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+    .tipo-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 2px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+    .tipo-btn { padding: 11px 10px; font-size: .88rem; font-weight: 600; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text-light); border: none; transition: all var(--ease); text-align: center; }
+    .tipo-btn:first-child { border-right: 1px solid var(--border); }
+    .tipo-btn.active { background: var(--primary); color: var(--white); }
+    .pay-info { font-size: .75rem; color: var(--text-light); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; margin-top: 5px; display: flex; align-items: center; gap: 4px; }
+    .periodo-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .periodo-btn { flex: 1; min-width: 110px; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--border); background: var(--bg); color: var(--text-light); font-size: .82rem; font-weight: 600; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; text-align: center; line-height: 1.4; transition: all var(--ease); cursor: pointer; }
+    .periodo-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .periodo-btn.active { background: var(--primary); color: var(--white); border-color: var(--primary); }
+    .how-section { padding: 84px 0; background: var(--white); }
+    .steps-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; position: relative; }
+    .steps-grid::before { content: ''; position: absolute; top: 48px; left: calc(16.67% + 24px); right: calc(16.67% + 24px); height: 2px; background: linear-gradient(90deg, var(--primary-light), var(--primary), var(--primary-light)); z-index: 0; }
+    .step-card { text-align: center; position: relative; z-index: 1; }
+    .step-icon { width: 96px; height: 96px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.4rem; margin: 0 auto 20px; background: var(--white); position: relative; box-shadow: 0 4px 22px rgba(232,96,138,.18); border: 3px solid var(--primary-light); }
+    .step-num { position: absolute; top: -4px; right: -4px; width: 26px; height: 26px; background: var(--primary); color: var(--white); border-radius: 50%; font-size: .72rem; font-weight: 700; display: flex; align-items: center; justify-content: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .step-card h3 { font-size: 1.12rem; color: var(--primary-dark); margin-bottom: 8px; }
+    .step-card p { font-size: .86rem; color: var(--text-light); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.65; }
+    .testimonials-section { padding: 84px 0; background: linear-gradient(140deg, #fff0f5 0%, #f0f9f4 100%); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 22px; }
+    .testimonial-card { background: var(--white); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); border-left: 4px solid var(--primary); }
+    .t-stars { color: var(--gold); font-size: .84rem; margin-bottom: 10px; }
+    .t-quote { font-size: 2.8rem; color: var(--primary-light); line-height: .4; margin-bottom: 14px; }
+    .t-text { font-size: .92rem; color: var(--text); line-height: 1.72; font-style: italic; margin-bottom: 18px; }
+    .t-author { display: flex; align-items: center; gap: 12px; }
+    .t-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; flex-shrink: 0; }
+    .t-name { font-size: .88rem; font-weight: 700; color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .t-loc { font-size: .74rem; color: var(--text-light); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    footer { background: linear-gradient(140deg,#1a0a10,#2d1520); color: rgba(255,255,255,.8); padding: 64px 0 0; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 44px; }
+    .footer-logo-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .footer-logo-name { font-size: 1.25rem; font-weight: 700; color: var(--white); }
+    .footer-desc { font-size: .83rem; line-height: 1.75; margin-bottom: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .social-links { display: flex; gap: 10px; }
+    .social-link { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; transition: all var(--ease); }
+    .social-link:hover { background: var(--primary); transform: translateY(-2px); }
+    .footer-col h4 { font-size: .85rem; font-weight: 700; color: var(--white); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .footer-links a { font-size: .83rem; color: rgba(255,255,255,.7); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; display: flex; align-items: center; gap: 6px; transition: color var(--ease); }
+    .footer-links a:hover { color: var(--primary-light); }
+    .footer-info { display: flex; flex-direction: column; gap: 10px; }
+    .info-row { display: flex; align-items: flex-start; gap: 9px; font-size: .8rem; color: rgba(255,255,255,.7); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.55; }
+    .info-row span:first-child { flex-shrink: 0; margin-top: 1px; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding: 20px 0; text-align: center; font-size: .78rem; color: rgba(255,255,255,.35); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .wa-float { position: fixed; bottom: 26px; right: 26px; width: 58px; height: 58px; border-radius: 50%; background: linear-gradient(135deg,#25d366,#128c7e); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 22px rgba(37,211,102,.5); z-index: 999; transition: all var(--ease); animation: wa-pulse 2.8s ease-in-out infinite; }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(37,211,102,.6); animation: none; }
+    .wa-float svg { width: 30px; height: 30px; }
+    .wa-float-tip { position: absolute; right: 66px; background: var(--white); color: var(--text); padding: 6px 12px; border-radius: 8px; font-size: .78rem; font-weight: 600; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; white-space: nowrap; box-shadow: 0 2px 14px rgba(0,0,0,.12); opacity: 0; pointer-events: none; transition: opacity var(--ease); }
+    .wa-float:hover .wa-float-tip { opacity: 1; }
+    @keyframes wa-pulse { 0%,100% { box-shadow: 0 4px 22px rgba(37,211,102,.5); } 50% { box-shadow: 0 4px 32px rgba(37,211,102,.8), 0 0 0 8px rgba(37,211,102,.14); } }
+    @media (max-width: 900px) { .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 36px; } .hero-visual { order: -1; } .hero-banner-img { max-width: 320px; height: 320px; } .flower-stage { width: 280px; height: 280px; } .fcircle-main { width: 190px; height: 190px; font-size: 72px; } .hero-btns { justify-content: center; } .hero-desc { margin: 0 auto 36px; } .hero-stats { justify-content: center; } .order-wrapper { grid-template-columns: 1fr; } .summary-box { position: relative; top: auto; } .steps-grid { grid-template-columns: 1fr; gap: 20px; } .steps-grid::before { display: none; } .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { nav.desktop-nav { display: none; } .hamburger { display: flex; } .hero { padding: 88px 16px 52px; } .hero-banner-img { max-width: 280px; height: 280px; } .flower-stage { width: 220px; height: 220px; } .fcircle-main { width: 158px; height: 158px; font-size: 60px; } .fcircle-sm { width: 60px; height: 60px; font-size: 24px; } .order-box { padding: 24px 18px; } .footer-grid { grid-template-columns: 1fr; gap: 28px; } .hero-stats { flex-wrap: wrap; gap: 18px; } .wa-float { bottom: 18px; right: 18px; width: 52px; height: 52px; } }
+  </style>
+</head>
+<body>
+
+<a class="wa-float" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <span class="wa-float-tip" id="wa-float-tip">Fale conosco!</span>
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<header id="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">🌸</div>
+      <div>
+        <div class="logo-name" id="hdr-name"></div>
+        <div class="logo-city" id="hdr-city"></div>
+      </div>
+    </div>
+    <nav class="desktop-nav">
+      <a href="#produtos">Produtos</a>
+      <a href="#pedido">Fazer Pedido</a>
+      <a href="#como-funciona">Como Funciona</a>
+      <a href="#depoimentos" class="nav-depoimentos">Depoimentos</a>
+      <a href="#pedido" class="nav-cta">Pedir Agora 🌹</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav">
+    <a href="#produtos"      onclick="closeMobileNav()">🌹 Produtos</a>
+    <a href="#pedido"        onclick="closeMobileNav()">📦 Fazer Pedido</a>
+    <a href="#como-funciona" onclick="closeMobileNav()">❓ Como Funciona</a>
+    <a href="#depoimentos"   onclick="closeMobileNav()" class="nav-depoimentos">⭐ Depoimentos</a>
+    <a href="#pedido"        onclick="closeMobileNav()">💬 Pedir pelo WhatsApp</a>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <div class="fade-in">
+      <div class="hero-badge">🌿 Entregas com amor · <span id="hero-city"></span></div>
+      <h1 id="hero-name"></h1>
+      <p class="hero-slogan" id="hero-slogan"></p>
+      <p class="hero-desc" id="hero-desc"></p>
+      <div class="hero-btns">
+        <a href="#pedido"   class="btn-primary">🌹 Fazer Pedido</a>
+        <a href="#produtos" class="btn-outline">Ver Catálogo</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-number" id="stat-pedidos"></div>
+          <div class="stat-label">Pedidos entregues</div>
+        </div>
+        <div>
+          <div class="stat-number" id="stat-clientes"></div>
+          <div class="stat-label">Clientes felizes</div>
+        </div>
+        <div>
+          <div class="stat-number" id="stat-anos"></div>
+          <div class="stat-label">Anos no mercado</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual fade-in" id="hero-visual-container">
+      </div>
+  </div>
+</section>
+
+<section class="products" id="produtos">
+  <div class="container">
+    <div class="section-title fade-in">
+      <h2>Nossos Produtos</h2>
+      <p>Escolha com amor, entregamos com carinho</p>
+      <div class="divider"></div>
+    </div>
+    <div class="filter-tabs fade-in" id="filter-tabs"></div>
+    <div class="products-grid fade-in" id="products-grid"></div>
+  </div>
+</section>
+
+<section class="order-section" id="pedido">
+  <div class="container">
+    <div class="section-title fade-in">
+      <h2>Faça seu Pedido</h2>
+      <p>Rápido, fácil e direto no WhatsApp</p>
+      <div class="divider"></div>
+    </div>
+    <div class="order-wrapper fade-in">
+
+      <div class="order-box">
+        <h3>🌸 Detalhes do Pedido</h3>
+
+        <div class="form-row">
+          <div class="form-group" style="margin-bottom:0">
+            <label for="f-nome">Seu Nome</label>
+            <input type="text" class="form-ctrl" id="f-nome" placeholder="Maria Silva">
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label for="f-wacli">Seu WhatsApp</label>
+            <input type="tel" class="form-ctrl" id="f-wacli" placeholder="(11) 99999-9999">
+          </div>
+        </div>
+        <div style="margin-bottom:20px"></div>
+
+        <div class="form-group">
+          <label for="f-product">Produto</label>
+          <select class="form-ctrl" id="f-product">
+            <option value="">Selecione um produto...</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Tipo de Pedido</label>
+          <div class="tipo-toggle">
+            <button type="button" class="tipo-btn active" data-tipo="entrega">🚚 Entrega</button>
+            <button type="button" class="tipo-btn"        data-tipo="presencial">🏪 Retirada Presencial</button>
+          </div>
+          <input type="hidden" id="f-tipo" value="entrega">
+        </div>
+
+        <div class="form-group">
+          <label for="f-date" id="lbl-date">Data de Entrega</label>
+          <input type="date" class="form-ctrl" id="f-date">
+          <div class="date-error" id="date-error">⚠️ Não realizamos entregas aos domingos. Por favor, escolha outro dia.</div>
+        </div>
+
+        <div class="form-group" id="grp-address">
+          <label for="f-address">Endereço de Entrega</label>
+          <input type="text" class="form-ctrl" id="f-address" placeholder="Rua, número, bairro, complemento">
+        </div>
+
+        <div id="grp-horario"></div>
+
+        <div class="form-group">
+          <label for="f-pay">Forma de Pagamento</label>
+          <select class="form-ctrl" id="f-pay">
+            <option value="">Selecione...</option>
+          </select>
+          <div class="pay-info" id="pay-info"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="f-msg">
+            Mensagem no Cartão
+            <span class="form-label-note">(opcional)</span>
+          </label>
+          <textarea class="form-ctrl" id="f-msg" placeholder='Ex: "Com todo meu amor para você! ❤️"'></textarea>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <h3>📋 Resumo do Pedido</h3>
+        <div class="sum-row"><span class="sum-lbl">Cliente</span>  <span class="sum-val" id="s-nome">—</span></div>
+        <div class="sum-row"><span class="sum-lbl">WhatsApp</span> <span class="sum-val" id="s-wacli">—</span></div>
+        <div class="sum-row"><span class="sum-lbl">Produto</span>  <span class="sum-val" id="s-product">—</span></div>
+        <div class="sum-row"><span class="sum-lbl">Tipo</span>     <span class="sum-val" id="s-tipo">—</span></div>
+        <div class="sum-row"><span class="sum-lbl" id="s-lbl-date">Data</span> <span class="sum-val" id="s-date">—</span></div>
+        <div class="sum-row" id="s-row-address"><span class="sum-lbl">Endereço</span> <span class="sum-val" id="s-address">—</span></div>
+        <div class="sum-row" id="s-row-horario"><span class="sum-lbl">Horário</span>  <span class="sum-val" id="s-horario">—</span></div>
+        <div class="sum-row"><span class="sum-lbl">Pagamento</span><span class="sum-val" id="s-pay">—</span></div>
+        <div class="sum-row"><span class="sum-lbl">Cartão</span>   <span class="sum-val" id="s-msg">—</span></div>
+        <div class="sum-total" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:0;padding-bottom:12px">
+          <span class="sum-total-lbl" style="font-weight:500;font-size:.86rem;color:var(--text-light)">Produto</span>
+          <span style="font-family:sans-serif;font-weight:600;color:var(--text)" id="s-subtotal">R$ —</span>
+        </div>
+        <div class="sum-total" id="s-row-taxa" style="margin-top:0;padding-top:10px;border-top:none;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:0">
+          <span class="sum-total-lbl" style="font-weight:500;font-size:.86rem;color:var(--text-light)">Taxa de entrega</span>
+          <span style="font-family:sans-serif;font-weight:600;color:var(--secondary-dark)" id="s-taxa">—</span>
+        </div>
+        <div class="sum-total">
+          <span class="sum-total-lbl">Total</span>
+          <span class="sum-total-val" id="s-price">R$ —</span>
+        </div>
+        <button class="wa-order-btn" id="wa-order-btn">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Confirmar Pedido via WhatsApp
+        </button>
+        <p class="wa-order-note">Você será direcionado ao WhatsApp para confirmar.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="how-section" id="como-funciona">
+  <div class="container">
+    <div class="section-title fade-in">
+      <h2>Como Funciona</h2>
+      <p>Em apenas 3 passos simples</p>
+      <div class="divider"></div>
+    </div>
+    <div class="steps-grid fade-in" id="steps-grid"></div>
+  </div>
+</section>
+
+<section class="testimonials-section" id="depoimentos">
+  <div class="container">
+    <div class="section-title fade-in">
+      <h2>O Que Dizem Nossos Clientes</h2>
+      <p>Amor entregue em cada depoimento</p>
+      <div class="divider"></div>
+    </div>
+    <div class="testimonials-grid fade-in" id="testimonials-grid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo-row">
+          <span style="font-size:1.8rem">🌸</span>
+          <span class="footer-logo-name" id="f-name"></span>
+        </div>
+        <p class="footer-desc" id="f-desc"></p>
+        <div class="social-links" id="f-social"></div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul class="footer-links">
+          <li><a href="#inicio">🏠 Início</a></li>
+          <li><a href="#produtos">🌹 Produtos</a></li>
+          <li><a href="#pedido">📦 Fazer Pedido</a></li>
+          <li><a href="#como-funciona">❓ Como Funciona</a></li>
+          <li><a href="#depoimentos" class="nav-depoimentos">⭐ Depoimentos</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Horário</h4>
+        <div class="footer-info" id="f-hours"></div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <div class="footer-info" id="f-contact"></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p id="f-bottom"></p>
+  </div>
+</footer>
+
+<script>
+const CONFIG = {
+
+  // ── IDENTIDADE ──────────────────────────────────────────────────
+  nome:    "Art Flor",
+  cidade:  "Teixeira de Freitas - BA",
+  slogan:  "Flores de cetim feitas à mão",
+  descricao: "Presentes que duram e deixam qualquer dia mais especial.",
+
+  // ── CONTATO ─────────────────────────────────────────────────────
+  whatsapp: "5573998053444",
+  email:    "franciesualy123@gmail.com",
+  endereco: "Rua Argélia, 85 — Liberdade, Teixeira de Freitas - BA",
+
+  // ── CONFIGURAÇÕES VISUAIS E DE SEÇÕES ───────────────────────────
+  
+  // Link da foto que vai ficar no topo do site. 
+  // DICA: hospede as imagens no imgbb.com ou postimages.org e cole o link direto aqui.
+  // Deixe vazio ("") se quiser usar a animação de flores em emojis.
+  bannerHome: "",
+
+  // Mude para false se quiser ocultar a seção de depoimentos deste cliente
+  mostrarDepoimentos: false, 
+
+  // ── HORÁRIO ─────────────────────────────────────────────────────
+  horario: [
+    { label: "Seg – Sex", valor: "8h às 19h" },
+    { label: "Sábado",    valor: "8h às 17h" },
+    { label: "Domingo",   valor: "Fechado"   },
+  ],
+
+  // ── REDES SOCIAIS (deixe "" para não exibir) ────────────────────
+  instagram: "https://instagram.com/artflor_tx",
+  facebook:  "",
+  tiktok:    "",
+
+  // ── PAGAMENTO ────────────────────────────────────────────────────
+  pagamento: {
+    pix:      true,
+    dinheiro: true,
+    cartao:   true,
+  },
+
+  // ── TAXA DE ENTREGA ──────────────────────────────────────────────
+  taxaEntrega: 10.00,
+
+  // ── HORÁRIO DE ENTREGA / RETIRADA ────────────────────────────────
+  horarioEntrega: {
+    ativo: true,
+    modo: 'periodo', 
+
+    periodos: [
+      { valor: 'manha',   label: '🌅 Manhã',        horario: '08h às 12h', ativo: true  },
+      { valor: 'tarde',   label: '☀️ Tarde',        horario: '12h às 18h', ativo: true  },
+      { valor: 'noite',   label: '🌙 Noite',        horario: '18h às 21h', ativo: false },
+    ],
+
+    horaMin: '08:00',
+    horaMax: '19:00',
+  },
+
+  // ── NÚMEROS DO HERO ─────────────────────────────────────────────
+  stats: {
+    pedidos:  "200+",
+    clientes: "100+",
+    anos:     "2",
+  },
+
+  // ── PRODUTOS ────────────────────────────────────────────────────
+  produtos: [
+    {
+      id: 1,
+      nome:      "Buquê Romântico",
+      desc:      "Buquê clássico rosas vermelhas, símbolo eterno do amor",
+      preco:     200.00,
+      imagem:    "romantico.jpeg", // Coloque o link da foto do produto
+      emoji:     "🌹", // Usado caso a imagem acima fique vazia ("")
+      cor:       "#fff0f5",
+      categoria: "Buquês",
+      destaque:  false,
+    },
+    {
+      id: 2,
+      nome:      "Buquê Van Gogh",
+      desc:      "Girassóis vibrantes inspirados na arte de Van Gogh",
+      preco:     160.00,
+      imagem:    "vangogh.jpeg", // Como está vazio, ele usará o emoji abaixo!
+      emoji:     "🌻",
+      cor:       "#f5f0ff",
+      categoria: "Buquês",
+      destaque:  false,
+    },
+    {
+      id: 3,
+      nome:      "Buquê História",
+      desc:      "Um presente que conta uma linda história de afeto",
+      preco:     65.00,
+      imagem:    "historia.jpeg",
+      emoji:     "💐",
+      cor:       "#f5f0ff",
+      categoria: "Buquês",
+      destaque:  false,
+    },
+    {
+      id: 4,
+      nome:      "Buquê Vintage",
+      desc:      "Estilo clássico e atemporal com tons pastéis",
+      preco:     85.00,
+      imagem:    "vintage.jpeg",
+      emoji:     "🌸",
+      cor:       "#f5f0ff",
+      categoria: "Buquês",
+      destaque:  false,
+    },
+  ],
+
+  // ── DEPOIMENTOS ─────────────────────────────────────────────────
+  depoimentos: [
+    {
+      texto:   "Encomendei rosas para o aniversário da minha esposa. Chegou no horário combinado, lindo e fresquinho. Ela amou! Com certeza vou pedir novamente.",
+      nome:    "Carlos M.",
+      local:   "",
+      avatar:  "👨",
+      cor:     "#e8f5ec",
+      estrelas: 5,
+    },
+    {
+      texto:   "Floricultura incrível! O atendimento foi super atencioso e a entrega rapidíssima. Recomendo de olhos fechados!",
+      nome:    "Ana Paula S.",
+      local:   "",
+      avatar:  "👩",
+      cor:     "#fff0f5",
+      estrelas: 5,
+    },
+    {
+      texto:   "Pedi pelo WhatsApp e foi muito fácil! Em minutos o pedido estava confirmado. Obrigada por tudo!",
+      nome:    "Fernanda L.",
+      local:   "",
+      avatar:  "👰",
+      cor:     "#f5f0ff",
+      estrelas: 5,
+    },
+  ],
+
+  // ── PASSOS "COMO FUNCIONA" ───────────────────────────────────────
+  passos: [
+    {
+      emoji:  "🛒",
+      cor:    "#fff0f5",
+      titulo: "Escolha seu Produto",
+      desc:   "Navegue pelo catálogo e selecione a flor ou arranjo perfeito para a ocasião.",
+    },
+    {
+      emoji:  "📱",
+      cor:    "#f0fff4",
+      titulo: "Faça seu Pedido",
+      desc:   "Preencha data, endereço e mensagem. Um clique leva direto para o nosso WhatsApp.",
+    },
+    {
+      emoji:  "🚚",
+      cor:    "#f5f0ff",
+      titulo: "Receba com Amor",
+      desc:   "Entregamos com pontualidade e cuidado. Sua encomenda chega linda e fresquinha.",
+    },
+  ],
+};
+// ================================================================
+// FIM DA CONFIGURAÇÃO — não edite abaixo desta linha
+// ================================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+  populateSEO();
+  populateHeader();
+  populateHero();
+  populateProducts();
+  populateSteps();
+  populateTestimonials();
+  populateFooter();
+  populateOrderForm();
+  initScrollAnimations();
+  initHeaderScroll();
+  initOrderForm();
+  initWhatsAppFloat();
+  initMobileNav();
+});
+
+/* ── SEO ──────────────────────────────────────────────────────── */
+function populateSEO() {
+  const title = `${CONFIG.nome} — ${CONFIG.cidade} | Flores e Buquês`;
+  document.title = title;
+  const desc = `${CONFIG.nome} em ${CONFIG.cidade}. ${CONFIG.slogan}. Pedidos via WhatsApp com entrega rápida.`;
+  document.getElementById('meta-description').setAttribute('content', desc);
+  document.getElementById('meta-keywords').setAttribute('content',
+    `floricultura, ${CONFIG.cidade}, flores, buquês, rosas, entrega de flores, ${CONFIG.nome}`);
+  document.getElementById('og-title').setAttribute('content', title);
+  document.getElementById('og-desc').setAttribute('content', desc);
+  document.getElementById('page-title').textContent = title;
+}
+
+/* ── Header ──────────────────────────────────────────────────── */
+function populateHeader() {
+  document.getElementById('hdr-name').textContent = CONFIG.nome;
+  document.getElementById('hdr-city').textContent = CONFIG.cidade;
+}
+
+/* ── Hero ────────────────────────────────────────────────────── */
+function populateHero() {
+  document.getElementById('hero-city').textContent    = CONFIG.cidade;
+  document.getElementById('hero-name').textContent    = CONFIG.nome;
+  document.getElementById('hero-slogan').textContent  = `"${CONFIG.slogan}"`;
+  document.getElementById('hero-desc').textContent    = CONFIG.descricao;
+  document.getElementById('stat-pedidos').textContent  = CONFIG.stats.pedidos;
+  document.getElementById('stat-clientes').textContent = CONFIG.stats.clientes;
+  document.getElementById('stat-anos').textContent     = CONFIG.stats.anos;
+
+  const visualContainer = document.getElementById('hero-visual-container');
+  if (CONFIG.bannerHome && CONFIG.bannerHome.trim() !== "") {
+    visualContainer.innerHTML = `<img src="${CONFIG.bannerHome}" alt="${CONFIG.nome}" class="hero-banner-img">`;
+  } else {
+    visualContainer.innerHTML = `
+      <div class="flower-stage">
+        <div class="fcircle fcircle-main">🌹</div>
+        <div class="fcircle fcircle-sm fc1">🌿</div>
+        <div class="fcircle fcircle-sm fc2">🌸</div>
+        <div class="fcircle fcircle-sm fc3">🌻</div>
+        <div class="fcircle fcircle-sm fc4">💐</div>
+      </div>
+    `;
+  }
+}
+
+/* ── Products ────────────────────────────────────────────────── */
+function populateProducts() {
+  const cats = ['Todos', ...new Set(CONFIG.produtos.map(p => p.categoria))];
+  const tabsEl = document.getElementById('filter-tabs');
+
+  cats.forEach((cat, i) => {
+    const btn = document.createElement('button');
+    btn.className = `filter-tab${i === 0 ? ' active' : ''}`;
+    btn.textContent = cat;
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts(cat === 'Todos' ? CONFIG.produtos : CONFIG.produtos.filter(p => p.categoria === cat));
+    });
+    tabsEl.appendChild(btn);
+  });
+
+  renderProducts(CONFIG.produtos);
+}
+
+function renderProducts(list) {
+  const grid = document.getElementById('products-grid');
+  grid.innerHTML = '';
+  list.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    
+    // Verifica se tem imagem configurada, senão usa emoji
+    const imageHtml = (p.imagem && p.imagem.trim() !== "") 
+      ? `<img src="${p.imagem}" alt="${p.nome}" loading="lazy">`
+      : p.emoji;
+
+    card.innerHTML = `
+      <div class="product-img" style="background:${p.cor}">
+        ${p.destaque ? '<span class="product-badge">Destaque</span>' : ''}
+        ${imageHtml}
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.nome}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div class="product-price">
+            R$ ${fmtPreco(p.preco)} <small>/ unidade</small>
+          </div>
+          <button class="btn-add" onclick="selectProduct(${p.id})" title="Selecionar produto">+</button>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+function selectProduct(id) {
+  const sel = document.getElementById('f-product');
+  sel.value = id;
+  sel.dispatchEvent(new Event('change'));
+  document.getElementById('pedido').scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ── Order Form ──────────────────────────────────────────────── */
+const PAY_OPTIONS = {
+  pix:      { label: '💸 Pix',          tipos: ['entrega'],              info: 'Chave Pix enviada após confirmação' },
+  dinheiro: { label: '💵 Dinheiro',     tipos: ['presencial'],           info: 'Pague na retirada' },
+  cartao:   { label: '💳 Cartão',       tipos: ['entrega','presencial'], info: 'Débito ou crédito' },
+};
+
+function populateOrderForm() {
+  const sel = document.getElementById('f-product');
+  CONFIG.produtos.forEach(p => {
+    const opt = document.createElement('option');
+    opt.value = p.id;
+    // Pega o nome do produto. Se não tiver emoji no config (por usar foto), não aparece "undefined"
+    const prefixo = p.emoji ? `${p.emoji} ` : `🌺 `; 
+    opt.textContent = `${prefixo}${p.nome} — R$ ${fmtPreco(p.preco)}`;
+    sel.appendChild(opt);
+  });
+
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  document.getElementById('f-date').min = tomorrow.toISOString().split('T')[0];
+
+  buildHorarioField('entrega');
+  refreshPayOptions('entrega');
+}
+
+function refreshPayOptions(tipo) {
+  const sel = document.getElementById('f-pay');
+  const currentVal = sel.value;
+  sel.innerHTML = '<option value="">Selecione...</option>';
+
+  Object.entries(PAY_OPTIONS).forEach(([key, opt]) => {
+    if (!CONFIG.pagamento[key]) return;       
+    if (!opt.tipos.includes(tipo)) return;     
+    const o = document.createElement('option');
+    o.value = key;
+    o.textContent = opt.label;
+    sel.appendChild(o);
+  });
+
+  if ([...sel.options].some(o => o.value === currentVal)) sel.value = currentVal;
+  refreshPayInfo();
+  updateSummary();
+}
+
+function refreshPayInfo() {
+  const key = document.getElementById('f-pay').value;
+  const info = document.getElementById('pay-info');
+  info.textContent = key ? `ℹ️ ${PAY_OPTIONS[key].info}` : '';
+}
+
+function buildHorarioField(tipo) {
+  const cfg  = CONFIG.horarioEntrega;
+  const grp  = document.getElementById('grp-horario');
+  const sRow = document.getElementById('s-row-horario');
+
+  if (!cfg || !cfg.ativo) {
+    grp.style.display  = 'none';
+    sRow.style.display = 'none';
+    return;
+  }
+
+  const labelTxt = horarioLabel(tipo, cfg.modo);
+
+  if (cfg.modo === 'exato') {
+    grp.innerHTML = `
+      <div class="form-group">
+        <label for="f-horario" id="lbl-horario">${labelTxt}</label>
+        <input type="time" class="form-ctrl" id="f-horario"
+               min="${cfg.horaMin}" max="${cfg.horaMax}">
+        <div class="pay-info">ℹ️ Entre ${cfg.horaMin.replace(':','h')} e ${cfg.horaMax.replace(':','h')}</div>
+      </div>`;
+    document.getElementById('f-horario').addEventListener('input',  updateSummary);
+    document.getElementById('f-horario').addEventListener('change', updateSummary);
+
+  } else {
+    const ativos = cfg.periodos.filter(p => p.ativo);
+    const btns = ativos.map(p => `
+      <button type="button" class="periodo-btn"
+              data-valor="${p.valor}"
+              data-label="${p.label} (${p.horario})">
+        ${p.label}<br>
+        <small style="font-weight:400;font-size:.7rem">${p.horario}</small>
+      </button>`).join('');
+
+    grp.innerHTML = `
+      <div class="form-group">
+        <label id="lbl-horario">${labelTxt}</label>
+        <div class="periodo-grid">${btns}</div>
+        <input type="hidden" id="f-horario" value="">
+      </div>`;
+
+    grp.querySelectorAll('.periodo-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        grp.querySelectorAll('.periodo-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('f-horario').value = btn.dataset.label;
+        updateSummary();
+      });
+    });
+  }
+}
+
+function updateHorarioLabel(tipo) {
+  const lbl = document.getElementById('lbl-horario');
+  if (lbl) lbl.textContent = horarioLabel(tipo, CONFIG.horarioEntrega.modo);
+}
+
+function horarioLabel(tipo, modo) {
+  const acao = tipo === 'entrega' ? 'Entrega' : 'Retirada';
+  return modo === 'exato' ? `Horário de ${acao}` : `Período de ${acao}`;
+}
+
+function initOrderForm() {
+  ['f-nome','f-wacli','f-product','f-date','f-address','f-pay','f-msg'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('input',  updateSummary);
+    el.addEventListener('change', updateSummary);
+  });
+  document.getElementById('f-pay').addEventListener('change', refreshPayInfo);
+
+  document.getElementById('f-date').addEventListener('change', function () {
+    const d = new Date(this.value + 'T12:00:00');
+    const err = document.getElementById('date-error');
+    if (d.getDay() === 0) {
+      err.style.display = 'block';
+      this.value = '';
+      updateSummary();
+    } else {
+      err.style.display = 'none';
+    }
+  });
+
+  document.querySelectorAll('.tipo-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tipo-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const tipo = btn.dataset.tipo;
+      document.getElementById('f-tipo').value = tipo;
+
+      const isEntrega = tipo === 'entrega';
+      document.getElementById('grp-address').style.display  = isEntrega ? '' : 'none';
+      document.getElementById('s-row-address').style.display = isEntrega ? '' : 'none';
+      document.getElementById('lbl-date').textContent  = isEntrega ? 'Data de Entrega'  : 'Data de Retirada';
+      document.getElementById('s-lbl-date').textContent = isEntrega ? 'Data Entrega' : 'Data Retirada';
+
+      updateHorarioLabel(tipo);
+      refreshPayOptions(tipo);
+    });
+  });
+
+  document.getElementById('wa-order-btn').addEventListener('click', sendWhatsApp);
+}
+
+function updateSummary() {
+  const nome    = document.getElementById('f-nome').value.trim();
+  const wacli   = document.getElementById('f-wacli').value.trim();
+  const prodId  = document.getElementById('f-product').value;
+  const tipo    = document.getElementById('f-tipo').value;
+  const dateVal = document.getElementById('f-date').value;
+  const address = document.getElementById('f-address').value.trim();
+  const payKey  = document.getElementById('f-pay').value;
+  const msg     = document.getElementById('f-msg').value.trim();
+
+  const prod = CONFIG.produtos.find(p => p.id == prodId);
+
+  document.getElementById('s-nome').textContent    = nome  || '—';
+  document.getElementById('s-wacli').textContent   = wacli || '—';
+  document.getElementById('s-product').textContent = prod  ? `${prod.emoji ? prod.emoji : ''} ${prod.nome}` : '—';
+  document.getElementById('s-tipo').textContent    = tipo === 'entrega' ? '🚚 Entrega' : '🏪 Retirada Presencial';
+  document.getElementById('s-address').textContent = address || '—';
+  document.getElementById('s-pay').textContent     = payKey ? PAY_OPTIONS[payKey].label : '—';
+  document.getElementById('s-msg').textContent     = msg ? `"${msg}"` : '—';
+
+  const taxaRow = document.getElementById('s-row-taxa');
+  const taxa    = tipo === 'entrega' ? (CONFIG.taxaEntrega || 0) : 0;
+  taxaRow.style.display = tipo === 'entrega' ? '' : 'none';
+  document.getElementById('s-subtotal').textContent = prod ? `R$ ${fmtPreco(prod.preco)}` : 'R$ —';
+  document.getElementById('s-taxa').textContent     = taxa === 0 ? '🎉 Grátis' : `R$ ${fmtPreco(taxa)}`;
+  const total = prod ? prod.preco + taxa : null;
+  document.getElementById('s-price').textContent    = total !== null ? `R$ ${fmtPreco(total)}` : 'R$ —';
+
+  const cfg = CONFIG.horarioEntrega;
+  const horEl  = document.getElementById('f-horario');
+  const horRow = document.getElementById('s-row-horario');
+  if (cfg && cfg.ativo && horEl) {
+    horRow.style.display = '';
+    let horVal = horEl.value;
+    if (cfg.modo === 'exato' && horVal) horVal = horVal.replace(':', 'h');
+    document.getElementById('s-horario').textContent = horVal || '—';
+  } else {
+    horRow.style.display = 'none';
+  }
+
+  if (dateVal) {
+    const d = new Date(dateVal + 'T12:00:00');
+    document.getElementById('s-date').textContent =
+      d.toLocaleDateString('pt-BR', { weekday:'long', day:'2-digit', month:'long', year:'numeric' });
+  } else {
+    document.getElementById('s-date').textContent = '—';
+  }
+}
+
+function sendWhatsApp() {
+  const nome    = document.getElementById('f-nome').value.trim();
+  const wacli   = document.getElementById('f-wacli').value.trim();
+  const prodId  = document.getElementById('f-product').value;
+  const tipo    = document.getElementById('f-tipo').value;
+  const dateVal = document.getElementById('f-date').value;
+  const address = document.getElementById('f-address').value.trim();
+  const payKey  = document.getElementById('f-pay').value;
+  const msg     = document.getElementById('f-msg').value.trim();
+
+  const horEl  = document.getElementById('f-horario');
+  const horario = horEl ? horEl.value.trim() : '';
+  const cfgHor  = CONFIG.horarioEntrega;
+
+  if (!nome)   { alert('Por favor, informe seu nome.');             return; }
+  if (!wacli)  { alert('Por favor, informe seu WhatsApp.');         return; }
+  if (!prodId) { alert('Por favor, selecione um produto.');         return; }
+  if (!dateVal){ alert(`Por favor, escolha uma data de ${tipo === 'entrega' ? 'entrega' : 'retirada'}.`); return; }
+  if (tipo === 'entrega' && !address) { alert('Por favor, informe o endereço de entrega.'); return; }
+  if (cfgHor && cfgHor.ativo && !horario) {
+    alert(`Por favor, selecione o ${cfgHor.modo === 'exato' ? 'horário' : 'período'} de ${tipo === 'entrega' ? 'entrega' : 'retirada'}.`);
+    return;
+  }
+  if (!payKey) { alert('Por favor, selecione a forma de pagamento.'); return; }
+
+  const prod    = CONFIG.produtos.find(p => p.id == prodId);
+  const d       = new Date(dateVal + 'T12:00:00');
+  const dateStr = d.toLocaleDateString('pt-BR', { weekday:'long', day:'2-digit', month:'long', year:'numeric' });
+  const tipoStr = tipo === 'entrega' ? '🚚 Entrega' : '🏪 Retirada Presencial';
+  const horStr  = (cfgHor && cfgHor.modo === 'exato' && horario)
+                    ? horario.replace(':', 'h')
+                    : horario;
+
+  const taxa  = tipo === 'entrega' ? (CONFIG.taxaEntrega || 0) : 0;
+  const total = prod.preco + taxa;
+
+  let text = `Olá, *${CONFIG.nome}*! 🌸\n\nGostaria de fazer um pedido:\n\n`;
+  text += `👤 *Nome:* ${nome}\n`;
+  text += `📱 *Meu WhatsApp:* ${wacli}\n\n`;
+  text += `🌺 *Produto:* ${prod.nome}\n`;
+  text += `💰 *Subtotal:* R$ ${fmtPreco(prod.preco)}\n`;
+  if (tipo === 'entrega') {
+    text += `🚚 *Taxa de entrega:* ${taxa === 0 ? 'Grátis' : `R$ ${fmtPreco(taxa)}`}\n`;
+  }
+  text += `💵 *Total:* R$ ${fmtPreco(total)}\n`;
+  text += `📦 *Tipo:* ${tipoStr}\n`;
+  text += `📅 *Data:* ${dateStr}\n`;
+  if (horStr) text += `🕐 *Horário:* ${horStr}\n`;
+  if (tipo === 'entrega') text += `📍 *Endereço:* ${address}\n`;
+  text += `💳 *Pagamento:* ${PAY_OPTIONS[payKey].label}\n`;
+  if (msg) text += `💌 *Mensagem no cartão:* "${msg}"\n`;
+  text += `\nPor favor, confirme a disponibilidade. Obrigado(a)! 😊`;
+
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, '_blank');
+}
+
+/* ── Steps ───────────────────────────────────────────────────── */
+function populateSteps() {
+  const grid = document.getElementById('steps-grid');
+  CONFIG.passos.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'step-card';
+    card.innerHTML = `
+      <div class="step-icon" style="background:${p.cor}">
+        ${p.emoji}
+        <div class="step-num">${i + 1}</div>
+      </div>
+      <h3>${p.titulo}</h3>
+      <p>${p.desc}</p>`;
+    grid.appendChild(card);
+  });
+}
+
+/* ── Testimonials ────────────────────────────────────────────── */
+function populateTestimonials() {
+  if (!CONFIG.mostrarDepoimentos) {
+    document.getElementById('depoimentos').style.display = 'none';
+    document.querySelectorAll('.nav-depoimentos').forEach(el => el.style.display = 'none');
+    return;
+  }
+
+  const grid = document.getElementById('testimonials-grid');
+  CONFIG.depoimentos.forEach(dep => {
+    const card = document.createElement('div');
+    card.className = 'testimonial-card';
+    card.innerHTML = `
+      <div class="t-stars">${'★'.repeat(dep.estrelas)}</div>
+      <div class="t-quote">"</div>
+      <p class="t-text">${dep.texto}</p>
+      <div class="t-author">
+        <div class="t-avatar" style="background:${dep.cor}">${dep.avatar}</div>
+        <div>
+          <div class="t-name">${dep.nome}</div>
+          <div class="t-loc">${dep.local}</div>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+/* ── Footer ──────────────────────────────────────────────────── */
+function populateFooter() {
+  document.getElementById('f-name').textContent = CONFIG.nome;
+  document.getElementById('f-desc').textContent =
+    `${CONFIG.slogan}. Entregues com amor em ${CONFIG.cidade}.`;
+
+  const social = document.getElementById('f-social');
+  const socials = [
+    { url: CONFIG.instagram, icon: '📷', label: 'Instagram' },
+    { url: CONFIG.facebook,  icon: '📘', label: 'Facebook'  },
+    { url: CONFIG.tiktok,    icon: '🎵', label: 'TikTok'    },
+    { url: `https://wa.me/${CONFIG.whatsapp}`, icon: '💬', label: 'WhatsApp' },
+  ];
+  socials.forEach(s => {
+    if (!s.url) return;
+    social.innerHTML += `<a href="${s.url}" class="social-link" target="_blank" rel="noopener" title="${s.label}">${s.icon}</a>`;
+  });
+
+  const hours = document.getElementById('f-hours');
+  CONFIG.horario.forEach(h => {
+    hours.innerHTML += `<div class="info-row"><span>🕐</span><span><strong>${h.label}:</strong> ${h.valor}</span></div>`;
+  });
+
+  const contact = document.getElementById('f-contact');
+  contact.innerHTML = `
+    <div class="info-row"><span>📍</span><span>${CONFIG.endereco}</span></div>
+    <div class="info-row"><span>📱</span><span><a href="https://wa.me/${CONFIG.whatsapp}" style="color:rgba(255,255,255,.7)">+${CONFIG.whatsapp}</a></span></div>
+    ${CONFIG.email ? `<div class="info-row"><span>✉️</span><span><a href="mailto:${CONFIG.email}" style="color:rgba(255,255,255,.7)">${CONFIG.email}</a></span></div>` : ''}
+  `;
+
+  document.getElementById('f-bottom').textContent =
+    `© ${new Date().getFullYear()} ${CONFIG.nome} — ${CONFIG.cidade}. Todos os direitos reservados.`;
+}
+
+/* ── WhatsApp Float ──────────────────────────────────────────── */
+function initWhatsAppFloat() {
+  const btn = document.getElementById('wa-float');
+  document.getElementById('wa-float-tip').textContent = `Fale com a ${CONFIG.nome}!`;
+  btn.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Olá, ${CONFIG.nome}! Gostaria de informações. 🌸`)}`;
+}
+
+/* ── Scroll Animations ───────────────────────────────────────── */
+function initScrollAnimations() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('visible');
+
+      const children = entry.target.querySelectorAll(
+        '.product-card, .step-card, .testimonial-card'
+      );
+      children.forEach((child, i) => {
+        child.style.opacity = '0';
+        child.style.transform = 'translateY(20px)';
+        child.style.transition = 'opacity .5s ease, transform .5s ease';
+        setTimeout(() => {
+          child.style.opacity = '1';
+          child.style.transform = 'translateY(0)';
+        }, 80 + i * 90);
+      });
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+}
+
+/* ── Header Scroll ───────────────────────────────────────────── */
+function initHeaderScroll() {
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 50);
+  }, { passive: true });
+}
+
+/* ── Mobile Nav ──────────────────────────────────────────────── */
+function initMobileNav() {
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobile-nav').classList.toggle('open');
+  });
+}
+function closeMobileNav() {
+  document.getElementById('mobile-nav').classList.remove('open');
+}
+
+/* ── Helpers ─────────────────────────────────────────────────── */
+function fmtPreco(v) {
+  return v.toFixed(2).replace('.', ',');
+}
+</script>
+</body>
+</html>
