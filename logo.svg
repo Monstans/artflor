@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <circle cx="200" cy="200" r="180" fill="#fff9fb" stroke="#2c2c2c" stroke-width="8"/>
+  
+  <path d="M200 230 Q185 170 200 120" fill="none" stroke="#2c2c2c" stroke-width="6" stroke-linecap="round"/>
+  <path d="M190 190 Q140 170 160 140 Q185 160 195 180" fill="none" stroke="#2c2c2c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M205 150 Q260 130 240 100 Q215 120 200 140" fill="none" stroke="#2c2c2c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200 120 C150 120 140 60 200 40 C260 60 250 120 200 120 Z" fill="none" stroke="#2c2c2c" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M200 120 C180 90 180 50 200 40 C220 50 220 90 200 120 Z" fill="none" stroke="#2c2c2c" stroke-width="5" stroke-linejoin="round"/>
+  
+  <text x="200" y="315" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="normal" fill="#2c2c2c" text-anchor="middle">Art Flor</text>
+</svg>
